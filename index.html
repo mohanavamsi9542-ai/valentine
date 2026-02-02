@@ -79,8 +79,11 @@
             border: 1px solid #ccc;
             border-radius: 30px;
             cursor: pointer;
-            position: absolute;
             transition: all 0.1s;
+        }
+
+        .btn-no.moving {
+            position: fixed;
         }
 
         /* Celebration Page */
@@ -187,8 +190,10 @@
         noBtn.addEventListener('touchstart', moveButton);
 
         function moveButton() {
-            const maxX = window.innerWidth - noBtn.offsetWidth - 50;
-            const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+            noBtn.classList.add('moving');
+
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
 
             const randomX = Math.floor(Math.random() * maxX);
             const randomY = Math.floor(Math.random() * maxY);
@@ -196,17 +201,6 @@
             noBtn.style.left = randomX + 'px';
             noBtn.style.top = randomY + 'px';
         }
-
-        // Initialize No button position
-        function initNoButton() {
-            const buttons = document.querySelector('.buttons');
-            const rect = buttons.getBoundingClientRect();
-            noBtn.style.left = (rect.left + 150) + 'px';
-            noBtn.style.top = rect.top + 'px';
-        }
-
-        window.onload = initNoButton;
-        window.onresize = initNoButton;
 
         // Say Yes function
         function sayYes() {
