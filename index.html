@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            overflow: hidden;
+        }
+
+        /* Question Page */
+        .question-container {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+        }
+
+        .question-container h1 {
+            font-size: 2.5rem;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+
+        .heart-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .btn-yes {
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.5);
+        }
+
+        .btn-no {
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            background-color: #f0f0f0;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 30px;
+            cursor: pointer;
+            position: absolute;
+            transition: all 0.1s;
+        }
+
+        /* Celebration Page */
+        .celebration-container {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .celebration-container h1 {
+            font-size: 3rem;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            animation: bounce 0.5s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .celebration-container p {
+            font-size: 1.5rem;
+            color: #333;
+            margin-top: 20px;
+        }
+
+        .hearts-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .falling-heart {
+            position: absolute;
+            top: -50px;
+            animation: fall linear forwards;
+            font-size: 30px;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confetti-fall linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+            }
+        }
+
+        .big-heart {
+            font-size: 8rem;
+            animation: pulse 0.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Question Page -->
+    <div class="question-container" id="questionPage">
+        <div class="heart-icon">💕</div>
+        <h1>Will You Be My Valentine?</h1>
+        <p style="color: #666; font-size: 1.2rem;">Please make my day special!</p>
+        <div class="buttons">
+            <button class="btn-yes" onclick="sayYes()">Yes</button>
+            <button class="btn-no" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <!-- Celebration Page -->
+    <div class="celebration-container" id="celebrationPage">
+        <div class="big-heart">💖</div>
+        <h1>🎉 Congratulations! 🎉</h1>
+        <p>You just made someone the happiest person!</p>
+        <p style="font-size: 2rem; margin-top: 20px;">💑 Happy Valentine's Day! 💑</p>
+    </div>
+
+    <!-- Hearts Rain Container -->
+    <div class="hearts-rain" id="heartsRain"></div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const questionPage = document.getElementById('questionPage');
+        const celebrationPage = document.getElementById('celebrationPage');
+        const heartsRain = document.getElementById('heartsRain');
+
+        // Make No button run away on hover
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('click', moveButton);
+        noBtn.addEventListener('touchstart', moveButton);
+
+        function moveButton() {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Initialize No button position
+        function initNoButton() {
+            const buttons = document.querySelector('.buttons');
+            const rect = buttons.getBoundingClientRect();
+            noBtn.style.left = (rect.left + 150) + 'px';
+            noBtn.style.top = rect.top + 'px';
+        }
+
+        window.onload = initNoButton;
+        window.onresize = initNoButton;
+
+        // Say Yes function
+        function sayYes() {
+            questionPage.style.display = 'none';
+            celebrationPage.style.display = 'block';
+            document.body.style.background = 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%)';
+
+            // Start celebration animations
+            createHearts();
+            createConfetti();
+
+            // Continue creating hearts
+            setInterval(createHearts, 500);
+            setInterval(createConfetti, 300);
+        }
+
+        // Create falling hearts
+        function createHearts() {
+            const hearts = ['❤️', '💕', '💖', '💗', '💓', '💝', '💘', '💞'];
+
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'falling-heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                heartsRain.appendChild(heart);
+
+                // Remove heart after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#e74c3c', '#f39c12', '#9b59b6', '#3498db', '#2ecc71', '#ff69b4', '#ffd700'];
+
+            for (let i = 0; i < 10; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                heartsRain.appendChild(confetti);
+
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
